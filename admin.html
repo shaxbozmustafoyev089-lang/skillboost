@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | SkillBoost</title>
+    <link rel="icon" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="./logo.jpg" alt="SkillBoost" class="login-logo">
+                <h1>Admin Panel</h1>
+                <p>SkillBoost boshqaruv paneli</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label>👤 Foydalanuvchi nomi</label>
+                    <input type="text" id="adminUsername" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>🔒 Parol</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-login">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="./logo.jpg" alt="SkillBoost" class="sidebar-logo">
+                <h2>SkillBoost</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="students">
+                    <span class="nav-icon">👨‍🎓</span>
+                    <span>O'quvchilar</span>
+                </a>
+                <a href="#" class="nav-item" data-page="courses">
+                    <span class="nav-icon">📚</span>
+                    <span>Kurslar</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span>Statistika</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Sozlamalar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span>
+                    Chiqish
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle">🌙</button>
+                    <div class="admin-profile">
+                        <span class="admin-name" id="adminName">Admin</span>
+                        <div class="admin-avatar">👨‍💼</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboardPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            👨‍🎓</div>
+                        <div class="stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Jami O'quvchilar</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📚
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCourses">15</h3>
+                            <p>Faol Kurslar</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🏆
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCertificates">300</h3>
+                            <p>Berilgan Sertifikatlar</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">💰
+                        </div>
+                        <div class="stat-info">
+                            <h3>98%</h3>
+                            <p>Mamnunlik Darajasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>So'nggi O'quvchilar</h3>
+                            <button class="btn-view-all">Barchasini ko'rish</button>
+                        </div>
+                        <div class="recent-students" id="recentStudents">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Kurslar bo'yicha Taqsimot</h3>
+                        </div>
+                        <div class="course-distribution" id="courseDistribution">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Page -->
+            <div class="page-content" id="studentsPage" style="display: none;">
+                <div class="page-actions">
+                    <div class="search-box">
+                        <input type="text" id="studentSearch" placeholder="O'quvchilarni qidirish...">
+                    </div>
+                    <button class="btn-primary" id="addStudentBtn">+ Yangi O'quvchi</button>
+                </div>
+
+                <div class="students-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Rasm</th>
+                                <th>F.I.O</th>
+                                <th>Kurs</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Courses Page -->
+            <div class="page-content" id="coursesPage" style="display: none;">
+                <div class="page-actions">
+                    <h2>Kurslar Boshqaruvi</h2>
+                    <button class="btn-primary">+ Yangi Kurs</button>
+                </div>
+
+                <div class="courses-grid">
+                    <div class="course-admin-card">
+                        <h3>Kompyuter Savodxonligi</h3>
+                        <p>Faol o'quvchilar: 45</p>
+                        <div class="course-actions">
+                            <button class="btn-edit">Tahrirlash</button>
+                            <button class="btn-delete">O'chirish</button>
+                        </div>
+                    </div>
+                    <div class="course-admin-card">
+                        <h3>Front-End Development</h3>
+                        <p>Faol o'quvchilar: 38</p>
+                        <div class="course-actions">
+                            <button class="btn-edit">Tahrirlash</button>
+                            <button class="btn-delete">O'chirish</button>
+                        </div>
+                    </div>
+                    <div class="course-admin-card">
+                        <h3>Python Dasturlash</h3>
+                        <p>Faol o'quvchilar: 52</p>
+                        <div class="course-actions">
+                            <button class="btn-edit">Tahrirlash</button>
+                            <button class="btn-delete">O'chirish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page-content" id="analyticsPage" style="display: none;">
+                <h2>Statistika va Tahlil</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Oylik O'sish</h3>
+                        <div class="chart-placeholder">
+                            <p style="text-align: center; color: #7f8c8d; padding: 40px;">📊 Grafik bu yerda
+                                ko'rsatiladi</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Kurslar Reytingi</h3>
+                        <div class="ranking-list">
+                            <div class="ranking-item">
+                                <span>1. Python Dasturlash</span>
+                                <span class="ranking-score">52 o'quvchi</span>
+                            </div>
+                            <div class="ranking-item">
+                                <span>2. Kompyuter Savodxonligi</span>
+                                <span class="ranking-score">45 o'quvchi</span>
+                            </div>
+                            <div class="ranking-item">
+                                <span>3. Front-End Development</span>
+                                <span class="ranking-score">38 o'quvchi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-content" id="settingsPage" style="display: none;">
+                <h2>Sozlamalar</h2>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Umumiy Sozlamalar</h3>
+                        <div class="settings-group">
+                            <label>Sayt nomi</label>
+                            <input type="text" value="SkillBoost" class="settings-input">
+                        </div>
+                        <div class="settings-group">
+                            <label>Email</label>
+                            <input type="email" value="info@skillboost.uz" class="settings-input">
+                        </div>
+                        <div class="settings-group">
+                            <label>Telefon</label>
+                            <input type="tel" value="+998 99 999 99 99" class="settings-input">
+                        </div>
+                        <button class="btn-primary">Saqlash</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yangi O'quvchi Qo'shish</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form class="modal-form" id="addStudentForm">
+                <div class="form-group">
+                    <label>F.I.O</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label>Kurs</label>
+                    <select id="studentCourse" required>
+                        <option value="">Tanlang...</option>
+                        <option value="Kompyuter Savodxonligi">Kompyuter Savodxonligi</option>
+                        <option value="Front-End">Front-End</option>
+                        <option value="Python">Python</option>
+                        <option value="3DsMax">3DsMax</option>
+                        <option value="Ingliz tili">Ingliz tili</option>
+                        <option value="Matematika">Matematika</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Rasm URL</label>
+                    <input type="url" id="studentImage" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Bekor qilish</button>
+                    <button type="submit" class="btn-primary">Qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+
+</html>

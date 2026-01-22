@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quvchi Profili | SkillBoost</title>
+    <meta name="description" content="O'quvchi batafsil ma'lumotlari - SkillBoost ta'lim markazi">
+    <link rel="icon" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="single-style.css">
+</head>
+
+<body>
+    <!-- Background Gradient -->
+    <div class="background-gradient"></div>
+
+    <!-- Navigation -->
+    <nav class="single-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <img src="./logo.jpg" alt="SkillBoost" class="nav-logo">
+                <span>SkillBoost</span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <a href="index.html" class="btn-back">← Orqaga</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="student-profile-container">
+        <!-- Profile Header -->
+        <div class="profile-hero">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <div class="student-avatar-wrapper">
+                    <div class="avatar-ring"></div>
+                    <img src="" alt="O'quvchi rasmi" class="student-avatar" id="studentImage">
+                    <div class="avatar-badge">⭐</div>
+                </div>
+                <div class="hero-info">
+                    <h1 class="student-name" id="studentName">Yuklanmoqda...</h1>
+                    <p class="student-course" id="studentCourse">Yuklanmoqda...</p>
+                    <div class="hero-badges">
+                        <span class="badge badge-success">✓ Faol O'quvchi</span>
+                        <span class="badge badge-primary">🏆 Top Student</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-box">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    📊
+                </div>
+                <div class="stat-content">
+                    <h3>4.9</h3>
+                    <p>O'rtacha Baho</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    📅
+                </div>
+                <div class="stat-content">
+                    <h3>98%</h3>
+                    <p>Davomat</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    🏆
+                </div>
+                <div class="stat-content">
+                    <h3>15</h3>
+                    <p>Yutuqlar</p>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    📝
+                </div>
+                <div class="stat-content">
+                    <h3>42</h3>
+                    <p>Topshiriqlar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- About Section -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>📋 Batafsil Ma'lumot</h2>
+                </div>
+                <div class="card-body">
+                    <p class="student-description">
+                        Ushbu o'quvchi SkillBoost ta'lim markazida a'lo darajada o'qiydi va yuqori natijalarga
+                        erishmoqda.
+                        Dars jarayonida faol ishtirok etadi, barcha topshiriqlarni vaqtida va sifatli bajaradi.
+                        O'z kursida eng yaxshi o'quvchilardan biri hisoblanadi.
+                    </p>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-icon">👤</span>
+                            <div class="info-details">
+                                <span class="info-label">To'liq ism</span>
+                                <span class="info-value" id="studentNameFull">-</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon">📚</span>
+                            <div class="info-details">
+                                <span class="info-label">Kurs</span>
+                                <span class="info-value" id="studentCourseFull">-</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon">📅</span>
+                            <div class="info-details">
+                                <span class="info-label">O'qishni boshlagan</span>
+                                <span class="info-value">2024 yil Yanvar</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon">⏱️</span>
+                            <div class="info-details">
+                                <span class="info-label">Davomiylik</span>
+                                <span class="info-value">6 oy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>📈 O'quv Jarayoni</h2>
+                </div>
+                <div class="card-body">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Kurs davomiyligi</span>
+                            <span class="progress-percent">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Nazariy bilim</span>
+                            <span class="progress-percent">92%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                                style="width: 92%; background: linear-gradient(90deg, #f093fb, #f5576c);"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Amaliy ko'nikmalar</span>
+                            <span class="progress-percent">88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                                style="width: 88%; background: linear-gradient(90deg, #4facfe, #00f2fe);"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Loyihalar</span>
+                            <span class="progress-percent">95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                                style="width: 95%; background: linear-gradient(90deg, #43e97b, #38f9d7);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>🏅 Yutuqlar</h2>
+                </div>
+                <div class="card-body">
+                    <div class="achievements-grid">
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">🌟</span>
+                            <span class="achievement-name">Birinchi Qadam</span>
+                        </div>
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">🔥</span>
+                            <span class="achievement-name">30 Kunlik Seriya</span>
+                        </div>
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">💯</span>
+                            <span class="achievement-name">Mukammal Test</span>
+                        </div>
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">🎯</span>
+                            <span class="achievement-name">Loyiha Ustasi</span>
+                        </div>
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">⚡</span>
+                            <span class="achievement-name">Tez O'quvchi</span>
+                        </div>
+                        <div class="achievement-item earned">
+                            <span class="achievement-icon">🎓</span>
+                            <span class="achievement-name">A'lo O'quvchi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="info-card full-width">
+                <div class="card-header">
+                    <h2>🕒 So'nggi Faoliyat</h2>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline">
+                        <div class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-content">
+                                <h4>Loyiha topshirildi</h4>
+                                <p>Final loyihasi - Portfolio website</p>
+                                <span class="activity-time">2 soat oldin</span>
+                            </div>
+                            <div class="activity-badge success">Bajarildi</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">📝</div>
+                            <div class="activity-content">
+                                <h4>Test topshirildi</h4>
+                                <p>JavaScript Advanced - Natija: 98%</p>
+                                <span class="activity-time">1 kun oldin</span>
+                            </div>
+                            <div class="activity-badge success">A'lo</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">🏆</div>
+                            <div class="activity-content">
+                                <h4>Yutuq olindi</h4>
+                                <p>"A'lo O'quvchi" medali</p>
+                                <span class="activity-time">2 kun oldin</span>
+                            </div>
+                            <div class="activity-badge primary">Yutuq</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">💬</div>
+                            <div class="activity-content">
+                                <h4>Savol berildi</h4>
+                                <p>React Hooks haqida savol</p>
+                                <span class="activity-time">3 kun oldin</span>
+                            </div>
+                            <div class="activity-badge info">Javob berildi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>💡 Ko'nikmalar</h2>
+                </div>
+                <div class="card-body">
+                    <div class="skills-list">
+                        <div class="skill-tag">HTML5</div>
+                        <div class="skill-tag">CSS3</div>
+                        <div class="skill-tag">JavaScript</div>
+                        <div class="skill-tag">React</div>
+                        <div class="skill-tag">Node.js</div>
+                        <div class="skill-tag">Git</div>
+                        <div class="skill-tag">Responsive Design</div>
+                        <div class="skill-tag">UI/UX</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h2>📞 Aloqa</h2>
+                </div>
+                <div class="card-body">
+                    <div class="contact-list">
+                        <a href="#" class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <span>Email yuborish</span>
+                        </a>
+                        <a href="#" class="contact-item">
+                            <span class="contact-icon">💬</span>
+                            <span>Xabar yuborish</span>
+                        </a>
+                        <a href="#" class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <span>Qo'ng'iroq qilish</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="index.html" class="btn-action btn-secondary">
+                <span>←</span>
+                Orqaga qaytish
+            </a>
+            <button class="btn-action btn-primary" onclick="shareProfile()">
+                <span>🔗</span>
+                Profilni ulashish
+            </button>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top">↑</button>
+
+    <script src="db.js"></script>
+    <script src="single-script.js"></script>
+</body>
+
+</html>

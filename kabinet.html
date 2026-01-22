@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy Kabinet | SkillBoost</title>
+    <meta name="description" content="SkillBoost shaxsiy kabinet - o'quvchilar uchun maxsus panel">
+    <link rel="icon" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="kabinet-style.css">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="kabinet-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <img src="./logo.jpg" alt="SkillBoost" class="nav-logo">
+                <span>SkillBoost</span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <a href="index.html" class="btn-back">← Orqaga</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Container -->
+    <div class="login-wrapper" id="loginWrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>Shaxsiy Kabinetga Kirish</h1>
+                <p>SkillBoost ta'lim markaziga xush kelibsiz</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span>
+                        Foydalanuvchi nomi
+                    </label>
+                    <input type="text" id="username" placeholder="Ismingizni kiriting" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <span class="label-icon">🔒</span>
+                        Parol
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" placeholder="Parolingizni kiriting"
+                            autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Meni eslab qol</span>
+                    </label>
+                    <a href="#" class="forgot-password">Parolni unutdingizmi?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Kirish</span>
+                    <span class="btn-icon">→</span>
+                </button>
+
+                <div class="divider">
+                    <span>yoki</span>
+                </div>
+
+                <button type="button" class="btn-register" id="registerBtn">
+                    <span class="btn-icon">✨</span>
+                    Ro'yxatdan o'tish
+                </button>
+            </form>
+
+            <div class="alert-message" id="alertMessage"></div>
+        </div>
+    </div>
+
+    <!-- User Profile -->
+    <div class="profile-wrapper" id="profileWrapper" style="display: none;">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <div class="avatar-circle" id="avatarCircle">
+                        <span id="avatarInitial">U</span>
+                    </div>
+                    <button class="avatar-upload">📷</button>
+                </div>
+                <div class="profile-info">
+                    <h1 id="welcomeMessage">Xush kelibsiz!</h1>
+                    <p class="profile-subtitle">O'quvchi shaxsiy kabineti</p>
+                    <div class="profile-badges">
+                        <span class="badge badge-success">✓ Faol</span>
+                        <span class="badge badge-info" id="courseBadge">📚 Kurs</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span>
+                    Chiqish
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        📊
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="profileGrade">0</h3>
+                        <p>O'rtacha Baho</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        📅
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="profileAttendance">0%</h3>
+                        <p>Davomat</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        🏆
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="profileAchievements">0</h3>
+                        <p>Yutuqlar</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        ⏱️
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="profileHours">0</h3>
+                        <p>Dars Soatlari</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Personal Information -->
+                <div class="info-card">
+                    <div class="card-header">
+                        <h3>📋 Shaxsiy Ma'lumotlar</h3>
+                        <button class="btn-edit">✏️ Tahrirlash</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-item">
+                            <span class="info-label">To'liq ism:</span>
+                            <span class="info-value" id="profileName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Kurs:</span>
+                            <span class="info-value" id="profileCourse">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">O'qishni boshlagan sana:</span>
+                            <span class="info-value" id="profileDate">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Holat:</span>
+                            <span class="info-value status-active" id="profileStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Card -->
+                <div class="info-card">
+                    <div class="card-header">
+                        <h3>📈 O'quv Jarayoni</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Kurs davomiyligi</span>
+                                <span class="progress-percent">75%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Vazifalar bajarilishi</span>
+                                <span class="progress-percent">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"
+                                    style="width: 85%; background: linear-gradient(90deg, #f093fb, #f5576c);"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Testlar natijalari</span>
+                                <span class="progress-percent">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"
+                                    style="width: 92%; background: linear-gradient(90deg, #4facfe, #00f2fe);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="info-card full-width">
+                    <div class="card-header">
+                        <h3>🕒 So'nggi Faoliyat</h3>
+                        <button class="btn-view-all">Barchasini ko'rish</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-timeline">
+                            <div class="activity-item">
+                                <div class="activity-icon">✅</div>
+                                <div class="activity-content">
+                                    <h4>Vazifa topshirildi</h4>
+                                    <p>HTML/CSS asoslari - Loyiha #3</p>
+                                    <span class="activity-time">2 soat oldin</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">📝</div>
+                                <div class="activity-content">
+                                    <h4>Test topshirildi</h4>
+                                    <p>JavaScript asoslari - Natija: 95%</p>
+                                    <span class="activity-time">1 kun oldin</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">🏆</div>
+                                <div class="activity-content">
+                                    <h4>Yangi yutuq olindi</h4>
+                                    <p>"Tezkor o'quvchi" medali</p>
+                                    <span class="activity-time">3 kun oldin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="info-card">
+                    <div class="card-header">
+                        <h3>🏅 Yutuqlar</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="achievements-grid">
+                            <div class="achievement-badge earned">
+                                <span class="achievement-icon">🌟</span>
+                                <span class="achievement-name">Birinchi Qadam</span>
+                            </div>
+                            <div class="achievement-badge earned">
+                                <span class="achievement-icon">🔥</span>
+                                <span class="achievement-name">7 Kunlik Seriya</span>
+                            </div>
+                            <div class="achievement-badge earned">
+                                <span class="achievement-icon">💯</span>
+                                <span class="achievement-name">Mukammal Test</span>
+                            </div>
+                            <div class="achievement-badge locked">
+                                <span class="achievement-icon">🎓</span>
+                                <span class="achievement-name">Kurs Tugallandi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="info-card">
+                    <div class="card-header">
+                        <h3>⚡ Tezkor Harakatlar</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <button class="action-btn">
+                                <span class="action-icon">📚</span>
+                                <span>Darslar</span>
+                            </button>
+                            <button class="action-btn">
+                                <span class="action-icon">📝</span>
+                                <span>Vazifalar</span>
+                            </button>
+                            <button class="action-btn">
+                                <span class="action-icon">📊</span>
+                                <span>Natijalar</span>
+                            </button>
+                            <button class="action-btn">
+                                <span class="action-icon">💬</span>
+                                <span>Xabarlar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✨ Ro'yxatdan O'tish</h2>
+                <button class="modal-close" id="closeRegisterModal">&times;</button>
+            </div>
+            <form class="modal-form" id="registerForm">
+                <div class="form-group">
+                    <label>To'liq ismingiz</label>
+                    <input type="text" id="regName" placeholder="Ism Familiya" required>
+                </div>
+                <div class="form-group">
+                    <label>Foydalanuvchi nomi</label>
+                    <input type="text" id="regUsername" placeholder="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label>Kursni tanlang</label>
+                    <select id="regCourse" required>
+                        <option value="">Tanlang...</option>
+                        <option value="Kompyuter Savodxonligi">Kompyuter Savodxonligi</option>
+                        <option value="Front-End">Front-End Development</option>
+                        <option value="Python">Python Dasturlash</option>
+                        <option value="3DsMax">3DsMax</option>
+                        <option value="Ingliz tili">Ingliz tili</option>
+                        <option value="Matematika">Matematika</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Ro'yxatdan o'tish</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="kabinet-script.js"></script>
+</body>
+
+</html>
